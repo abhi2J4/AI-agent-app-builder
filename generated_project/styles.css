@@ -1,0 +1,261 @@
+/*
+  styles.css – Todo List App styling
+  Implements root variables, layout, task list, forms, buttons, and responsive design.
+*/
+
+/* ------------------------------------------------------------
+   Root & Global Variables
+   ------------------------------------------------------------ */
+:root {
+  /* Base font size – 1rem = 16px */
+  font-size: 16px;
+
+  /* Color palette */
+  --color-bg: #f5f7fa;               /* Page background */
+  --color-surface: #ffffff;         /* Main container background */
+  --color-primary: #4a90e2;          /* Primary accent (buttons, links) */
+  --color-primary-dark: #357ab8;    /* Hover/active primary */
+  --color-danger: #e74c3c;           /* Delete/clear actions */
+  --color-danger-dark: #c0392b;
+  --color-text: #333333;            /* Primary text */
+  --color-muted: #777777;           /* Secondary/placeholder text */
+  --color-border: #e0e0e0;          /* Light borders */
+  --color-completed: #999999;       /* Completed task text */
+
+  /* Spacing & sizing */
+  --spacing-unit: 0.75rem;          /* Base spacing */
+  --max-width: 600px;               /* Max width of the app container */
+  --header-font-size: 2rem;
+  --input-font-size: 1rem;
+  --task-font-size: 1rem;
+  --button-font-size: 0.95rem;
+}
+
+/* ------------------------------------------------------------
+   Global resets & base layout
+   ------------------------------------------------------------ */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--color-bg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Container for the whole app – we use the <main> element */
+main {
+  width: 90%;
+  max-width: var(--max-width);
+  background: var(--color-surface);
+  padding: calc(var(--spacing-unit) * 2);
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-unit);
+}
+
+header h1 {
+  margin: 0;
+  font-size: var(--header-font-size);
+  text-align: center;
+  color: var(--color-primary);
+}
+
+/* ------------------------------------------------------------
+   Form – new task input
+   ------------------------------------------------------------ */
+#task-form {
+  display: flex;
+  gap: var(--spacing-unit);
+}
+
+#task-form input[type="text"] {
+  flex: 1;
+  font-size: var(--input-font-size);
+  padding: calc(var(--spacing-unit) * 0.6);
+  border: 1px solid var(--color-border);
+  border-radius: 0.3rem;
+  outline: none;
+}
+
+#task-form input[type="text"]::placeholder {
+  color: var(--color-muted);
+}
+
+#task-form button {
+  font-size: var(--button-font-size);
+  padding: calc(var(--spacing-unit) * 0.6) calc(var(--spacing-unit) * 1.2);
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: 0.3rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+#task-form button:hover,
+#task-form button:focus {
+  background: var(--color-primary-dark);
+}
+
+/* ------------------------------------------------------------
+   Task list
+   ------------------------------------------------------------ */
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing-unit) * 0.5);
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--spacing-unit) * 0.5) var(--spacing-unit);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--task-font-size);
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+/* Checkbox */
+.task-item .toggle-complete {
+  margin-right: var(--spacing-unit);
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Text */
+.task-item .task-text {
+  flex: 1;
+  margin-right: var(--spacing-unit);
+}
+
+/* Due date */
+.task-item .task-due {
+  margin-right: var(--spacing-unit);
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+/* Action buttons */
+.task-item button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-left: var(--spacing-unit);
+  padding: 0.2rem;
+  border-radius: 0.2rem;
+  transition: background 0.15s ease;
+}
+
+.task-item .edit-task {
+  color: var(--color-primary);
+}
+
+.task-item .delete-task {
+  color: var(--color-danger);
+}
+
+.task-item button:hover {
+  background: var(--color-border);
+}
+
+/* Completed state */
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: var(--color-completed);
+}
+
+/* ------------------------------------------------------------
+   Controls – filter buttons & clear completed
+   ------------------------------------------------------------ */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-unit);
+  justify-content: center;
+  margin-top: var(--spacing-unit);
+}
+
+.filter-btn,
+#clear-completed {
+  font-size: var(--button-font-size);
+  padding: calc(var(--spacing-unit) * 0.4) calc(var(--spacing-unit) * 1);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.3rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.filter-btn:hover,
+#clear-completed:hover {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+.filter-btn.active-filter {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+/* ------------------------------------------------------------
+   Edit input (inline editing)
+   ------------------------------------------------------------ */
+.edit-input {
+  flex: 1;
+  font-size: var(--task-font-size);
+  padding: calc(var(--spacing-unit) * 0.3);
+  border: 1px solid var(--color-border);
+  border-radius: 0.3rem;
+}
+
+/* ------------------------------------------------------------
+   Responsive adjustments
+   ------------------------------------------------------------ */
+@media (max-width: 600px) {
+  :root {
+    --spacing-unit: 0.6rem;
+    --header-font-size: 1.6rem;
+    --input-font-size: 0.95rem;
+    --task-font-size: 0.95rem;
+    --button-font-size: 0.85rem;
+  }
+
+  main {
+    padding: var(--spacing-unit);
+  }
+
+  #task-form {
+    flex-direction: column;
+  }
+
+  #task-form button {
+    width: 100%;
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-btn,
+  #clear-completed {
+    width: 100%;
+    text-align: center;
+  }
+}

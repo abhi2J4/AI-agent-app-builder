@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple ToDo App</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Simple ToDo App</h1>
+    </header>
+    <main>
+        <form id="task-form">
+            <input id="new-task" type="text" placeholder="What needs to be done?" autocomplete="off" />
+            <button type="submit">Add</button>
+        </form>
+        <ul id="task-list" class="task-list"></ul>
+        <div class="controls">
+            <button class="filter-btn" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+            <button id="clear-completed">Clear completed</button>
+        </div>
+    </main>
+</body>
+</html>
